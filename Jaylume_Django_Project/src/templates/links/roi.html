@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ROI Calculator | JAYLUME LLP{% endblock %}
+
+{% block content %}
+<div class="font-sans antialiased bg-[#0a0a0a] min-h-screen text-gray-200 pb-24">
+
+  <!-- Hero Header -->
+  <section class="pt-24 pb-12 relative overflow-hidden border-b border-gray-800">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full"></div>
+    </div>
+    <div class="container relative z-10 text-center max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 text-white">
+        Calculate Your <span class="text-primary">Returns</span>
+      </h1>
+      <blockquote class="text-xl text-gray-400 font-light mx-auto max-w-3xl italic">
+        "Investing in EV infrastructure isn't just about powering vehicles; it's about powering the future of mobility while generating sustainable returns."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Main Calculator Layout -->
+  <section class="container max-w-7xl mt-12 relative z-20">
+    
+    <!-- Top Impact Metrics (Always visible focus) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-[#111] border border-gray-800 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden group hover:border-primary/50 transition-colors">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-2">Monthly Net Profit</p>
+        <div id="res-monthly" class="text-5xl font-black text-white tracking-tight">--</div>
+      </div>
+      
+      <div class="bg-[#111] border border-gray-800 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden group hover:border-primary/50 transition-colors">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-2">Annual ROI</p>
+        <div id="res-roi" class="text-5xl font-black text-primary tracking-tight">--%</div>
+      </div>
+      
+      <div class="bg-[#111] border border-gray-800 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden group hover:border-primary/50 transition-colors">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-2">Payback Period</p>
+        <div id="res-payback" class="text-5xl font-black text-white tracking-tight">--</div>
+      </div>
+    </div>
+
+    <!-- Interactive Inputs & Detailed Breakdown -->
+    <div class="flex flex-col lg:flex-row gap-12">
+      
+      <!-- LEFT: SLIDERS -->
+      <div class="w-full lg:w-1/2 space-y-10">
+        
+        <!-- Hardware Setup -->
+        <div>
+          <h3 class="text-2xl font-bold text-white border-b border-gray-800 pb-3 mb-6">1. Hardware & Setup</h3>
+          
+          <div class="space-y-8">
+            <!-- Model Select -->
+            <div>
+              <div class="flex justify-between mb-2">
+                <label class="text-sm font-bold text-gray-400">Charger Model</label>
+                <span id="guns-display" class="text-sm font-bold text-primary">2 Vehicles Capacity</span>
+              </div>
+              <select id="charger-type" onchange="updateChargerType()" class="w-full bg-[#1a1a1a] border border-gray-700 text-white rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none appearance-none font-medium cursor-pointer">
+                <option value="dc60" selected>JAYLUME DC 60 kW — ₹28,00,000</option>
+                <option value="dc120">JAYLUME DC 120 kW — ₹40,00,000</option>
+                <option value="dc240">JAYLUME DC 240 kW — ₹65,00,000</option>
+                <option value="dc240x4">JAYLUME DC 240 kW (4 Guns) — ₹75,00,000</option>
+              </select>
+            </div>
+            
+            <!-- Price Slider -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Hardware Price</label>
+                  <p class="text-xs text-gray-600 mt-1">Cost of the charging unit.</p>
+                </div>
+                <div id="charger-price-val" class="text-2xl font-bold text-white">₹8L</div>
+              </div>
+              <input type="range" id="charger-price" min="400000" max="1200000" step="50000" value="800000" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-primary">
+            </div>
+            
+            <!-- Civil Setup -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Civil & Grid Upgrades</label>
+                  <p class="text-xs text-gray-600 mt-1">Installation and transformers.</p>
+                </div>
+                <div id="setup-val" class="text-2xl font-bold text-white">₹20L</div>
+              </div>
+              <input type="range" id="setup-cost" min="1000000" max="6000000" step="100000" value="2000000" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-primary">
+            </div>
+            
+            <!-- Subsidy -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-primary">Govt Subsidy (One-Time)</label>
+                  <p class="text-xs text-gray-600 mt-1">Deducted from initial investment.</p>
+                </div>
+                <div id="subsidy-val" class="text-2xl font-bold text-primary">₹0</div>
+              </div>
+              <input type="range" id="subsidy" min="0" max="300000" step="10000" value="0" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-primary">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Operations -->
+        <div class="pt-4">
+          <h3 class="text-2xl font-bold text-white border-b border-gray-800 pb-3 mb-6">2. Daily Operations</h3>
+          
+          <div class="space-y-8">
+            <!-- Utilization -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Daily Utilization</label>
+                  <p class="text-xs text-gray-600 mt-1">Active charging hours per day.</p>
+                </div>
+                <div id="hours-val" class="text-2xl font-bold text-white">3 hrs</div>
+              </div>
+              <input type="range" id="hours-per-day" min="1" max="24" step="1" value="3" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+            </div>
+            
+            <!-- Tariff -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Customer Tariff</label>
+                  <p class="text-xs text-gray-600 mt-1">Price billed to EV owners (₹/kWh).</p>
+                </div>
+                <div id="tariff-val" class="text-2xl font-bold text-white">₹21</div>
+              </div>
+              <input type="range" id="tariff" min="10" max="35" step="0.5" value="21" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+            </div>
+            
+            <!-- Grid Cost -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Electricity Grid Cost</label>
+                  <p class="text-xs text-gray-600 mt-1">Price paid to utility (₹/kWh).</p>
+                </div>
+                <div id="elec-val" class="text-2xl font-bold text-white">₹7</div>
+              </div>
+              <input type="range" id="elec-cost" min="5" max="15" step="0.5" value="7" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+            </div>
+            
+            <!-- Maintenance -->
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <div>
+                  <label class="text-sm font-bold text-gray-400">Platform & Maintenance</label>
+                  <p class="text-xs text-gray-600 mt-1">Operational cost per unit (₹/kWh).</p>
+                </div>
+                <div id="expense-unit-val" class="text-2xl font-bold text-white">₹3</div>
+              </div>
+              <input type="range" id="expense-unit" min="1" max="5" step="0.5" value="3" oninput="updateUI()" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <!-- RIGHT: DETAILED BREAKDOWN -->
+      <div class="w-full lg:w-1/2">
+        <div class="bg-[#111] border border-gray-800 rounded-3xl p-8 sticky top-24">
+          
+          <h3 class="text-2xl font-bold text-white border-b border-gray-800 pb-3 mb-8">3. Financial Breakdown</h3>
+          
+          <!-- Payback Progress -->
+          <div class="mb-10">
+            <div class="flex justify-between text-sm font-bold mb-3">
+              <span class="text-gray-400 uppercase tracking-wider">Investment Recovery</span>
+              <span id="bar-pct" class="text-primary font-bold">0%</span>
+            </div>
+            <div class="w-full bg-gray-900 rounded-full h-2 overflow-hidden">
+              <div id="roi-bar" class="bg-primary h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-xs text-gray-600 mt-3 text-right">Target goal: 24 months</p>
+          </div>
+          
+          <!-- Annual Snapshot Table -->
+          <div class="bg-black/50 rounded-2xl p-6 mb-8 border border-gray-800/50">
+            <h4 class="text-sm text-gray-500 font-bold uppercase tracking-widest mb-6">Annual Snapshot</h4>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-gray-300">Total Investment</span>
+                <span id="res-investment" class="font-mono text-lg text-white">--</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-300">Gross Revenue</span>
+                <span id="res-revenue" class="font-mono text-lg text-green-400">--</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-300">Operating Expenses</span>
+                <span id="res-elec-cost" class="font-mono text-lg text-red-400">--</span>
+              </div>
+              <div class="flex justify-between items-center pt-4 border-t border-gray-800 mt-2">
+                <span class="text-white font-bold">Net Profit</span>
+                <span id="res-annual-profit" class="font-mono text-xl font-bold text-primary">--</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 5-Year Cumulative Table -->
+          <div class="bg-black/50 rounded-2xl p-6 mb-8 border border-gray-800/50">
+            <h4 class="text-sm text-gray-500 font-bold uppercase tracking-widest mb-6">Cumulative Cash Flow</h4>
+            <div class="space-y-4 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-gray-400">Year 1</span>
+                <span id="yr1" class="font-mono text-base">--</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-400">Year 3</span>
+                <span id="yr3" class="font-mono text-base">--</span>
+              </div>
+              <div class="flex justify-between items-center pt-4 border-t border-gray-800 mt-2">
+                <span class="text-white font-bold">Year 5 Total</span>
+                <span id="yr5" class="font-mono text-lg font-bold">--</span>
+              </div>
+            </div>
+          </div>
+          
+          <button onclick="window.print()" class="w-full py-4 bg-primary text-gray-900 font-bold text-lg rounded-xl hover:bg-primary/90 transition-colors flex justify-center items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            Download Projection PDF
+          </button>
+          
+        </div>
+      </div>
+      
+    </div>
+  </section>
+</div>
+
+<!-- CALCULATOR LOGIC -->
+<script>
+  const chargerData = {
+    dc60:  { chargerCost:  800000, civilCost: 2000000, kw:  60, guns: 2 },
+    dc120: { chargerCost: 1200000, civilCost: 2800000, kw: 120, guns: 2 },
+    dc240: { chargerCost: 1800000, civilCost: 4700000, kw: 240, guns: 2 },
+    dc240x4: { chargerCost: 2500000, civilCost: 5000000, kw: 240, guns: 4 },
+  };
+
+  function fmtINR(n) {
+    if (Math.abs(n) >= 100000) return '₹' + (n / 100000).toFixed(1).replace(/\.0$/, '') + 'L';
+    if (Math.abs(n) >= 1000) return '₹' + Math.round(n / 1000) + 'K';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function fmtMonths(m) {
+    if (m <= 0) return 'Immediate';
+    if (m >= 120) return '>10 Years';
+    const y = Math.floor(m / 12);
+    const mo = Math.round(m % 12);
+    if (y === 0) return mo + ' months';
+    if (mo === 0) return y + ' yr' + (y > 1 ? 's' : '');
+    return y + ' yr ' + mo + ' mo';
+  }
+
+  function updateChargerType() {
+    const type = document.getElementById('charger-type').value;
+    const d = chargerData[type];
+    
+    document.getElementById('setup-cost').value = d.civilCost;
+    document.getElementById('guns-display').textContent = `${d.guns} Vehicle${d.guns > 1 ? 's' : ''} Capacity`;
+    
+    const base = d.chargerCost;
+    const minP = Math.round(base * 0.5 / 50000) * 50000;
+    const maxP = Math.round(base * 1.5 / 50000) * 50000;
+    
+    const priceSlider = document.getElementById('charger-price');
+    priceSlider.min = minP;
+    priceSlider.max = maxP;
+    priceSlider.value = base;
+    
+    updateUI();
+  }
+
+  function updateUI() {
+    const type = document.getElementById('charger-type').value;
+    const d = chargerData[type];
+    const chargerPrice = +document.getElementById('charger-price').value;
+    const setupCost = +document.getElementById('setup-cost').value;
+    const hours = +document.getElementById('hours-per-day').value;
+    const tariff = +document.getElementById('tariff').value;
+    const elec = +document.getElementById('elec-cost').value;
+    const expense = +document.getElementById('expense-unit').value;
+    const subsidy = +document.getElementById('subsidy').value;
+
+    document.getElementById('charger-price-val').textContent = fmtINR(chargerPrice);
+    document.getElementById('setup-val').textContent = fmtINR(setupCost);
+    document.getElementById('hours-val').textContent = hours + ' hrs';
+    document.getElementById('tariff-val').textContent = '₹' + tariff;
+    document.getElementById('elec-val').textContent = '₹' + elec;
+    document.getElementById('expense-unit-val').textContent = '₹' + expense;
+    document.getElementById('subsidy-val').textContent = fmtINR(subsidy);
+
+    const totalInvestment = chargerPrice + setupCost - subsidy;
+    const monthlyUnits = d.kw * 30 * hours;
+    const monthlyGross = monthlyUnits * tariff;
+    const annualRevenue = monthlyGross * 12;
+    const monthlyExpense = monthlyUnits * (elec + expense);
+    const annualExpense = monthlyExpense * 12;
+    const monthlyProfit = monthlyGross - monthlyExpense;
+    const annualProfit = monthlyProfit * 12;
+    const roi = totalInvestment > 0 ? (annualProfit / totalInvestment) * 100 : 0;
+    const paybackMonths = monthlyProfit > 0 ? totalInvestment / monthlyProfit : 999;
+    const barPct = Math.min(100, Math.max(0, (24 / paybackMonths) * 100));
+
+    document.getElementById('res-roi').textContent = roi.toFixed(1) + '%';
+    document.getElementById('res-payback').textContent = fmtMonths(paybackMonths);
+    document.getElementById('res-monthly').textContent = fmtINR(monthlyProfit);
+    
+    document.getElementById('res-investment').textContent = fmtINR(totalInvestment);
+    document.getElementById('res-revenue').textContent = fmtINR(annualRevenue);
+    document.getElementById('res-elec-cost').textContent = '−' + fmtINR(annualExpense);
+    document.getElementById('res-annual-profit').textContent = fmtINR(annualProfit);
+    
+    document.getElementById('roi-bar').style.width = barPct + '%';
+    document.getElementById('bar-pct').textContent = Math.round(barPct) + '%';
+
+    const updateYear = (year) => {
+      const cum = annualProfit * year - totalInvestment;
+      const el = document.getElementById('yr' + year);
+      if(el) {
+        el.textContent = fmtINR(cum);
+        el.className = cum >= 0 ? 'font-mono text-green-400' : 'font-mono text-red-400';
+      }
+    };
+    
+    updateYear(1);
+    updateYear(3);
+    updateYear(5);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateChargerType();
+  });
+</script>
+
+<style>
+  /* Custom slider styling for Webkit */
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+  input[type=range].accent-blue-500::-webkit-slider-thumb {
+    border-color: #3b82f6;
+  }
+</style>
+{% endblock %}

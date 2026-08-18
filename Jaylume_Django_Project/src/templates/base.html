@@ -1,0 +1,386 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="{{ CANONICAL_DOMAIN }}{{ request.path }}" />
+  {% if site_config and site_config.favicon %}
+  <link rel="icon" href="{{ site_config.favicon.url }}">
+  <link rel="shortcut icon" href="{{ site_config.favicon.url }}" type="image/x-icon" />
+  {% else %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon.png' %}">
+  <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/x-icon" />
+  {% endif %}
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  {% block meta %}
+  <title>Jaylume LLP — EV Charging Infrastructure Leaders</title>
+  <meta name="description"
+    content="Jaylume LLP: Leaders in EV charging infrastructure, mobile EV charging, and battery swapping solutions across India." />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ CANONICAL_DOMAIN }}{{ request.path }}" />
+  <meta property="og:title" content="Jaylume LLP — EV Charging Infrastructure Leaders" />
+  <meta property="og:description" content="Leaders in EV charging infrastructure, mobile EV charging, and battery swapping solutions across India." />
+  <meta property="og:image" content="{{ CANONICAL_DOMAIN }}{% static 'images/logo-dark.png' %}" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="{{ CANONICAL_DOMAIN }}{{ request.path }}" />
+  <meta property="twitter:title" content="Jaylume LLP — EV Charging Infrastructure Leaders" />
+  <meta property="twitter:description" content="Leaders in EV charging infrastructure, mobile EV charging, and battery swapping solutions across India." />
+  <meta property="twitter:image" content="{{ CANONICAL_DOMAIN }}{% static 'images/logo-dark.png' %}" />
+  {% endblock %}
+  
+  <!-- Structured Data: Organization & LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Jaylume LLP",
+    "alternateName": "Jaylume",
+    "url": "{{ CANONICAL_DOMAIN }}/",
+    "logo": "{{ CANONICAL_DOMAIN }}{% static 'images/jaylume_logo_white.png' %}",
+    "description": "Jaylume focuses on establishing EV charging infrastructure for 2-wheelers, 3-wheelers, 4-wheelers, and future electric vehicles across India.",
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "addressLocality": "Andhra Pradesh",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "Adbul Azeez Road, Near Masjid, Street No 8, New Autonagar",
+        "addressLocality": "Vijayawada",
+        "addressRegion": "Andhra Pradesh",
+        "postalCode": "520007",
+        "addressCountry": "IN"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-9963685959",
+        "contactType": "sales",
+        "areaServed": "IN",
+        "availableLanguage": ["en", "hi", "te"]
+      }
+    ],
+    "sameAs": [
+      "https://www.jaylume.com"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        container: {
+          center: true,
+          padding: '1.5rem',
+        },
+        extend: {
+          colors: {
+            primary: '#00D28A',
+            primaryDark: '#00B376',
+            darkbg: '#0A0D14',
+            darkcard: '#141820',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Strict logo sizing to prevent irregular scaling */
+    .nav-logo { max-height: 48px !important; width: auto !important; object-fit: contain; }
+    .footer-logo { max-height: 60px !important; width: auto !important; object-fit: contain; }
+  </style>
+
+  <link rel="preload" as="image" href="{% static 'images/hero-bg.jpg' %}" />
+  <!-- Anti-flicker: apply saved theme before CSS renders to prevent flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('abc-theme');
+      if (t === 'light') document.getElementById('html-root').setAttribute('data-theme', 'light');
+    })();
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- Top Contact Bar -->
+  <div class="nav-contact-bar flex items-center justify-center gap-4 py-2 bg-[#00D28A] text-[#050505] text-sm font-bold">
+    <a href="tel:+919963685959" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 16px; height: 16px;">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>+91 99636 85959</span>
+    </a>
+    <span class="nav-sep opacity-50">|</span>
+    <a href="mailto:jaylumellp@gmail.com" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+      jaylumellp@gmail.com
+    </a>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="{% url 'home' %}" style="display: flex; align-items: center; justify-content: center; height: 100%; text-decoration: none;">
+          {% if site_config and site_config.logo_type == 'text' %}
+          <span style="font-size: 1.5rem; font-weight: 900; letter-spacing: -0.05em; color: var(--text-primary); font-family: var(--font-heading);">{{ site_config.logo_text }}</span>
+          {% else %}
+          <img src="{% if site_config and site_config.logo_dark %}{{ site_config.logo_dark.url }}{% else %}{% static 'images/jaylume_logo_black.png' %}{% endif %}" alt="Jaylume Logo" class="nav-logo logo-for-light" style="margin: 0; padding: 0;">
+          <img src="{% if site_config and site_config.logo_light %}{{ site_config.logo_light.url }}{% else %}{% static 'images/jaylume_logo_white.png' %}{% endif %}" alt="Jaylume Logo" class="nav-logo logo-for-dark" style="margin: 0; padding: 0;">
+          {% endif %}
+        </a>
+
+      <ul class="nav-links">
+        <style>
+          .nav-item-dropdown { position: relative; }
+          .dropdown-menu {
+            display: none; position: absolute; top: 100%; left: 0;
+            background: var(--bg-surface); min-width: 220px;
+            box-shadow: var(--shadow-card); border-radius: var(--radius);
+            padding: 0.5rem 0; z-index: 1000; border: 1px solid var(--border);
+          }
+          .nav-item-dropdown:hover .dropdown-menu { display: block; }
+          .dropdown-menu li { padding: 0; width: 100%; text-align: left; }
+          .dropdown-menu a {
+            display: block; padding: 0.75rem 1.5rem; text-transform: none;
+            font-family: var(--font-body); font-size: 0.95rem; font-weight: 500;
+            border-radius: 0;
+          }
+          .dropdown-menu a:hover { background: var(--bg-accent); color: var(--primary); }
+          @media (max-width: 768px) {
+            .dropdown-menu { position: static; display: none; box-shadow: none; border: none; background: transparent; }
+            .nav-item-dropdown:hover .dropdown-menu { display: block; }
+          }
+        </style>
+        <li><a href="{% url 'home' %}">Overview</a></li>
+        <li class="nav-item-dropdown">
+          <a href="{% url 'products' %}">Hardware ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="{% url 'ac_chargers' %}">AC Terminals</a></li>
+            <li><a href="{% url 'dc_chargers' %}">DC Fast Nodes</a></li>
+          </ul>
+        </li>
+        <li><a href="{% url 'solutions' %}">Infrastructure</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#">Our Brand ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="{% url 'about' %}">The Company</a></li>
+            <li><a href="{% url 'contact' %}">Get Support</a></li>
+          </ul>
+        </li>
+        <li><a href="{% url 'franchise' %}">Partnerships</a></li>
+        <li><a href="{% url 'roi' %}">Profit Calculator</a></li>
+        <li><a href="{% url 'news' %}">Insights</a></li>
+      </ul>
+
+      <div class="navbar-cta">
+        <a href="{% url 'contact' %}" class="btn btn-primary" id="btn-get-quote">Partner With Us</a>
+        <button class="theme-toggle" id="theme-toggle-btn" title="Toggle theme">🌙</button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Theme initialization logic (moved from inline to script block)
+    (function () {
+      var t = localStorage.getItem('abc-theme');
+      if (t === 'light') document.getElementById('html-root').setAttribute('data-theme', 'light');
+    })();
+  </script>
+
+  <!-- Main Content -->
+  <main>
+    {% if messages %}
+    <div class="container" style="padding-top:1rem;">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Global Presence Strip -->
+  <div class="locations-strip">
+    <div class="container">
+      <div class="locations-inner">
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-section">
+          <a href="{% url 'home' %}" class="footer-brand" style="display: block; text-decoration: none;">
+            {% if site_config and site_config.logo_type == 'text' %}
+            <span style="font-size: 1.75rem; font-weight: 900; letter-spacing: -0.05em; color: var(--text-primary); font-family: var(--font-heading); margin-bottom: 1rem; display: block;">{{ site_config.logo_text }}</span>
+            {% else %}
+            <img src="{% if site_config and site_config.logo_dark %}{{ site_config.logo_dark.url }}{% else %}{% static 'images/jaylume_logo_black.png' %}{% endif %}" alt="Jaylume Logo" class="footer-logo logo-for-light">
+            <img src="{% if site_config and site_config.logo_light %}{{ site_config.logo_light.url }}{% else %}{% static 'images/jaylume_logo_white.png' %}{% endif %}" alt="Jaylume Logo" class="footer-logo logo-for-dark">
+            {% endif %}
+          </a>
+          <p class="footer-tagline">Bridging the EV charging gap. JAYLUME aims to develop fixed EV charging stations along with mobile charging solutions, creating an accessible, reliable, and digitally integrated EV ecosystem.</p>
+        </div>
+        <div>
+          <div class="footer-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'solutions' %}">Solutions</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Get in Touch</div>
+          <div class="footer-contact-modern">
+            <a href="https://wa.me/919963685959" target="_blank" class="contact-card-mini">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Phone Support</span>
+                <span class="contact-value">+91 99636 85959</span>
+              </div>
+            </a>
+            <a href="mailto:jaylumellp@gmail.com" class="contact-card-mini">
+              <div class="contact-icon-box mail-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">jaylumellp@gmail.com</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 2rem;">
+        <span style="opacity: 0.8; font-size: 0.85rem;">© 2026 Jaylume LLP. All rights reserved.</span>
+        <span style="font-size: 0.8rem; opacity: 0.6;">Developed by <a href="https://road4.com" target="_blank" style="color: var(--yellow); font-weight: 700;">Road4</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  <!-- Initialize AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+    });
+  </script>
+
+  <!-- Quick Connect Widget -->
+  <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4">
+    
+    <!-- Quick Connect Popup Form -->
+    <div id="quick-connect-modal" class="bg-[#111] border border-gray-800 rounded-3xl p-6 w-80 max-w-[calc(100vw-3rem)] shadow-[0_10px_40px_rgba(0,0,0,0.5)] transform origin-bottom-right scale-0 opacity-0 transition-all duration-300 pointer-events-none hidden relative overflow-hidden">
+      <!-- Glow effect -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-[40px] rounded-full pointer-events-none"></div>
+      
+      <div class="flex justify-between items-center mb-5 relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Live Support</h3>
+        </div>
+        <button id="close-modal-btn" class="text-gray-500 hover:text-white transition-colors bg-gray-900 rounded-full p-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <form action="#" method="POST" class="space-y-4 relative z-10">
+        <div>
+          <input type="text" class="w-full bg-[#1a1a1a] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="Your Name" required>
+        </div>
+        <div>
+          <input type="tel" class="w-full bg-[#1a1a1a] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="+91 Phone Number" required>
+        </div>
+        <div>
+          <textarea rows="3" class="w-full bg-[#1a1a1a] border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors resize-none" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="button" onclick="alert('Message sent successfully! We will get back to you soon.'); document.getElementById('close-modal-btn').click();" class="w-full bg-primary text-[#050505] font-black rounded-xl py-3 hover:bg-primary/90 transition-colors uppercase tracking-widest text-xs">
+          Send Message
+        </button>
+      </form>
+    </div>
+
+    <!-- FAB Button -->
+    <button id="quick-connect-btn" class="w-14 h-14 bg-primary text-[#050505] rounded-full shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.5)] flex items-center justify-center hover:scale-110 transition-transform">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </button>
+
+  </div>
+
+  <script>
+    const qcBtn = document.getElementById('quick-connect-btn');
+    const qcModal = document.getElementById('quick-connect-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
+
+    if(qcBtn && qcModal) {
+      // Toggle form open/close
+      qcBtn.addEventListener('click', () => {
+        if (qcModal.classList.contains('hidden')) {
+          qcModal.classList.remove('hidden');
+          setTimeout(() => {
+            qcModal.classList.remove('scale-0', 'opacity-0', 'pointer-events-none');
+            qcModal.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+            qcBtn.classList.add('rotate-45'); // Optional: rotate icon when open
+          }, 10);
+        } else {
+          closeBtn.click();
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        qcModal.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        qcModal.classList.add('scale-0', 'opacity-0', 'pointer-events-none');
+        qcBtn.classList.remove('rotate-45');
+        setTimeout(() => {
+          qcModal.classList.add('hidden');
+        }, 300);
+      });
+    }
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

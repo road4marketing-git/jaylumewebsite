@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+
+  <!-- SKID STEER -->
+  <symbol id="svg-skid-steer" viewBox="0 0 80 60">
+    <g fill="currentColor">
+      <rect x="10" y="28" width="60" height="16" rx="3"/>
+      <rect x="14" y="18" width="30" height="14" rx="2"/>
+      <rect x="28" y="10" width="16" height="10" rx="2"/>
+      <circle cx="20" cy="46" r="8" fill="currentColor"/>
+      <circle cx="60" cy="46" r="8" fill="currentColor"/>
+      <circle cx="20" cy="46" r="4" fill="var(--bg-surface,#fff)"/>
+      <circle cx="60" cy="46" r="4" fill="var(--bg-surface,#fff)"/>
+      <rect x="6" y="30" width="6" height="12" rx="1"/>
+      <rect x="68" y="30" width="6" height="12" rx="1"/>
+    </g>
+  </symbol>
+
+  <!-- EXCAVATOR / MINI EXCAVATOR -->
+  <symbol id="svg-excavator" viewBox="0 0 90 65">
+    <g fill="currentColor">
+      <rect x="5" y="42" width="55" height="12" rx="3"/>
+      <circle cx="14" cy="55" r="7"/>
+      <circle cx="14" cy="55" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="50" cy="55" r="7"/>
+      <circle cx="50" cy="55" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <rect x="5" y="43" width="55" height="5" rx="1"/>
+      <!-- cab -->
+      <rect x="30" y="26" width="22" height="18" rx="3"/>
+      <rect x="33" y="29" width="9" height="8" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- arm -->
+      <rect x="50" y="20" width="28" height="6" rx="3" transform="rotate(-30 50 20)"/>
+      <rect x="65" y="28" width="20" height="5" rx="2" transform="rotate(15 65 28)"/>
+      <!-- bucket -->
+      <path d="M78 38 Q90 42 85 50 L72 46 Z"/>
+    </g>
+  </symbol>
+
+  <!-- MINI EXCAVATOR (smaller variant) -->
+  <symbol id="svg-mini-excavator" viewBox="0 0 80 65">
+    <g fill="currentColor">
+      <rect x="8" y="44" width="44" height="11" rx="3"/>
+      <circle cx="16" cy="56" r="6"/>
+      <circle cx="16" cy="56" r="3" fill="var(--bg-surface,#fff)"/>
+      <circle cx="44" cy="56" r="6"/>
+      <circle cx="44" cy="56" r="3" fill="var(--bg-surface,#fff)"/>
+      <rect x="28" y="28" width="18" height="18" rx="3"/>
+      <rect x="31" y="31" width="7" height="7" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <rect x="44" y="22" width="24" height="5" rx="2" transform="rotate(-28 44 22)"/>
+      <rect x="58" y="30" width="18" height="4" rx="2" transform="rotate(18 58 30)"/>
+      <path d="M70 40 Q80 44 76 52 L64 48 Z"/>
+    </g>
+  </symbol>
+
+  <!-- FORKLIFT -->
+  <symbol id="svg-forklift" viewBox="0 0 80 70">
+    <g fill="currentColor">
+      <rect x="5" y="30" width="40" height="25" rx="3"/>
+      <rect x="15" y="18" width="20" height="14" rx="2"/>
+      <rect x="18" y="21" width="8" height="8" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="15" cy="57" r="8"/>
+      <circle cx="15" cy="57" r="4" fill="var(--bg-surface,#fff)"/>
+      <circle cx="38" cy="57" r="8"/>
+      <circle cx="38" cy="57" r="4" fill="var(--bg-surface,#fff)"/>
+      <!-- Mast -->
+      <rect x="44" y="8" width="5" height="40" rx="2"/>
+      <rect x="51" y="8" width="5" height="40" rx="2"/>
+      <!-- Forks -->
+      <rect x="44" y="8" width="25" height="4" rx="1"/>
+      <rect x="44" y="14" width="25" height="4" rx="1"/>
+    </g>
+  </symbol>
+
+  <!-- BOOM LIFT / AERIAL LIFT -->
+  <symbol id="svg-boom-lift" viewBox="0 0 90 70">
+    <g fill="currentColor">
+      <rect x="5" y="48" width="40" height="14" rx="3"/>
+      <circle cx="14" cy="62" r="7"/>
+      <circle cx="14" cy="62" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="36" cy="62" r="7"/>
+      <circle cx="36" cy="62" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <!-- Turret -->
+      <rect x="20" y="38" width="14" height="12" rx="2"/>
+      <!-- Boom arm -->
+      <rect x="28" y="10" width="50" height="6" rx="3" transform="rotate(-35 28 10)"/>
+      <!-- Basket -->
+      <rect x="68" y="8" width="16" height="14" rx="2"/>
+      <rect x="70" y="10" width="12" height="10" rx="1" fill="var(--bg-surface,#fff)" opacity=".3"/>
+    </g>
+  </symbol>
+
+  <!-- DOZER / CRAWLER DOZER -->
+  <symbol id="svg-dozer" viewBox="0 0 90 60">
+    <g fill="currentColor">
+      <!-- Tracks -->
+      <rect x="5" y="38" width="70" height="14" rx="6"/>
+      <rect x="8" y="40" width="64" height="10" rx="4" fill="var(--bg-surface,#fff)" opacity=".15"/>
+      <!-- Body -->
+      <rect x="15" y="22" width="50" height="18" rx="3"/>
+      <!-- Cab -->
+      <rect x="38" y="10" width="22" height="14" rx="2"/>
+      <rect x="41" y="13" width="8" height="7" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Blade -->
+      <rect x="2" y="20" width="8" height="24" rx="2"/>
+      <path d="M2 20 Q0 32 2 44 L6 44 L6 20 Z"/>
+      <!-- Ripper -->
+      <path d="M76 38 L78 55 L80 55 L80 38 Z"/>
+      <path d="M80 38 L82 55 L84 55 L82 38 Z"/>
+    </g>
+  </symbol>
+
+  <!-- TRENCHER -->
+  <symbol id="svg-trencher" viewBox="0 0 80 65">
+    <g fill="currentColor">
+      <rect x="5" y="35" width="50" height="12" rx="3"/>
+      <circle cx="14" cy="50" r="8"/>
+      <circle cx="14" cy="50" r="4" fill="var(--bg-surface,#fff)"/>
+      <circle cx="44" cy="50" r="8"/>
+      <circle cx="44" cy="50" r="4" fill="var(--bg-surface,#fff)"/>
+      <rect x="18" y="22" width="22" height="14" rx="2"/>
+      <rect x="21" y="25" width="8" height="7" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Trenching arm -->
+      <rect x="52" y="30" width="6" height="30" rx="2" transform="rotate(10 52 30)"/>
+      <!-- Cutting wheel -->
+      <circle cx="64" cy="58" r="10"/>
+      <circle cx="64" cy="58" r="5" fill="var(--bg-surface,#fff)" opacity=".3"/>
+      <line x1="54" y1="58" x2="74" y2="58" stroke="var(--bg-surface,#fff)" stroke-width="2" opacity=".4"/>
+      <line x1="64" y1="48" x2="64" y2="68" stroke="var(--bg-surface,#fff)" stroke-width="2" opacity=".4"/>
+    </g>
+  </symbol>
+
+  <!-- CRANE (tower / lattice boom) -->
+  <symbol id="svg-crane" viewBox="0 0 80 80">
+    <g fill="currentColor">
+      <!-- Base / truck -->
+      <rect x="5" y="55" width="40" height="14" rx="3"/>
+      <circle cx="14" cy="70" r="7"/>
+      <circle cx="14" cy="70" r="3" fill="var(--bg-surface,#fff)"/>
+      <circle cx="36" cy="70" r="7"/>
+      <circle cx="36" cy="70" r="3" fill="var(--bg-surface,#fff)"/>
+      <!-- Cab -->
+      <rect x="22" y="44" width="16" height="12" rx="2"/>
+      <!-- Boom -->
+      <rect x="28" y="5" width="6" height="50" rx="2" transform="rotate(-15 28 55)"/>
+      <!-- Counter jib -->
+      <rect x="20" y="8" width="4" height="20" rx="1" transform="rotate(15 24 55)"/>
+      <!-- Hook line -->
+      <line x1="54" y1="15" x2="54" y2="50" stroke="currentColor" stroke-width="2"/>
+      <rect x="50" y="48" width="8" height="6" rx="1"/>
+    </g>
+  </symbol>
+
+  <!-- LOADER BACKHOE -->
+  <symbol id="svg-backhoe" viewBox="0 0 90 65">
+    <g fill="currentColor">
+      <!-- Body -->
+      <rect x="20" y="30" width="44" height="20" rx="3"/>
+      <!-- Cab -->
+      <rect x="30" y="16" width="22" height="16" rx="2"/>
+      <rect x="33" y="19" width="8" height="9" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Wheels -->
+      <circle cx="26" cy="54" r="9"/>
+      <circle cx="26" cy="54" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="60" cy="54" r="9"/>
+      <circle cx="60" cy="54" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <!-- Front loader -->
+      <rect x="4" y="24" width="18" height="6" rx="2" transform="rotate(-15 4 24)"/>
+      <path d="M4 24 Q0 30 4 38 L12 36 L8 24 Z"/>
+      <!-- Backhoe arm -->
+      <rect x="62" y="18" width="22" height="5" rx="2" transform="rotate(25 62 18)"/>
+      <rect x="74" y="30" width="18" height="4" rx="2" transform="rotate(-10 74 30)"/>
+      <path d="M82 40 Q90 44 87 52 L76 48 Z"/>
+    </g>
+  </symbol>
+
+  <!-- WHEEL LOADER -->
+  <symbol id="svg-wheel-loader" viewBox="0 0 90 65">
+    <g fill="currentColor">
+      <rect x="20" y="30" width="50" height="20" rx="3"/>
+      <rect x="35" y="16" width="26" height="16" rx="2"/>
+      <rect x="38" y="19" width="10" height="9" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="27" cy="53" r="10"/>
+      <circle cx="27" cy="53" r="5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="63" cy="53" r="10"/>
+      <circle cx="63" cy="53" r="5" fill="var(--bg-surface,#fff)"/>
+      <!-- Loader arm -->
+      <rect x="4" y="20" width="20" height="6" rx="2" transform="rotate(-10 4 20)"/>
+      <rect x="4" y="28" width="20" height="5" rx="2" transform="rotate(5 4 28)"/>
+      <!-- Bucket -->
+      <path d="M2 22 Q-4 35 2 42 L14 38 L8 22 Z"/>
+    </g>
+  </symbol>
+
+  <!-- FORESTRY EQUIPMENT (harvester) -->
+  <symbol id="svg-forestry" viewBox="0 0 80 65">
+    <g fill="currentColor">
+      <rect x="8" y="38" width="50" height="12" rx="5"/>
+      <rect x="10" y="40" width="46" height="8" rx="3" fill="var(--bg-surface,#fff)" opacity=".12"/>
+      <rect x="22" y="24" width="24" height="16" rx="3"/>
+      <rect x="25" y="27" width="9" height="8" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Harvester head arm -->
+      <rect x="44" y="18" width="24" height="5" rx="2" transform="rotate(-20 44 18)"/>
+      <!-- Harvester head circle -->
+      <circle cx="66" cy="36" r="12"/>
+      <circle cx="66" cy="36" r="6" fill="var(--bg-surface,#fff)" opacity=".25"/>
+      <line x1="56" y1="30" x2="76" y2="42" stroke="var(--bg-surface,#fff)" stroke-width="2" opacity=".4"/>
+      <line x1="76" y1="30" x2="56" y2="42" stroke="var(--bg-surface,#fff)" stroke-width="2" opacity=".4"/>
+    </g>
+  </symbol>
+
+  <!-- DRILL RIG -->
+  <symbol id="svg-drill" viewBox="0 0 70 80">
+    <g fill="currentColor">
+      <rect x="10" y="55" width="36" height="14" rx="3"/>
+      <rect x="8" y="57" width="4" height="10" rx="1"/>
+      <rect x="44" y="57" width="4" height="10" rx="1"/>
+      <!-- Mast -->
+      <rect x="24" y="8" width="8" height="50" rx="2"/>
+      <!-- Mast legs -->
+      <line x1="28" y1="8" x2="12" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="28" y1="8" x2="44" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <!-- Drill head -->
+      <rect x="22" y="5" width="12" height="10" rx="2"/>
+      <!-- Drill bit -->
+      <rect x="26" y="55" width="4" height="20" rx="1"/>
+      <path d="M24 72 L28 80 L32 72 Z"/>
+    </g>
+  </symbol>
+
+  <!-- MOTOR GRADER -->
+  <symbol id="svg-grader" viewBox="0 0 100 58">
+    <g fill="currentColor">
+      <rect x="5" y="34" width="85" height="12" rx="3"/>
+      <!-- Rear wheels (big) -->
+      <circle cx="72" cy="50" r="8"/>
+      <circle cx="72" cy="50" r="4" fill="var(--bg-surface,#fff)"/>
+      <circle cx="86" cy="50" r="8"/>
+      <circle cx="86" cy="50" r="4" fill="var(--bg-surface,#fff)"/>
+      <!-- Front wheels (small) -->
+      <circle cx="14" cy="47" r="6"/>
+      <circle cx="14" cy="47" r="3" fill="var(--bg-surface,#fff)"/>
+      <!-- Cab -->
+      <rect x="60" y="16" width="22" height="18" rx="2"/>
+      <rect x="63" y="19" width="9" height="9" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Long frame -->
+      <rect x="12" y="32" width="72" height="5" rx="1"/>
+      <!-- Moldboard blade -->
+      <rect x="28" y="38" width="36" height="5" rx="2" transform="rotate(-5 28 38)"/>
+    </g>
+  </symbol>
+
+  <!-- SWEEPER -->
+  <symbol id="svg-sweeper" viewBox="0 0 80 62">
+    <g fill="currentColor">
+      <rect x="5" y="35" width="55" height="15" rx="3"/>
+      <rect x="18" y="20" width="28" height="16" rx="2"/>
+      <rect x="21" y="23" width="10" height="9" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="16" cy="53" r="8"/>
+      <circle cx="16" cy="53" r="4" fill="var(--bg-surface,#fff)"/>
+      <circle cx="48" cy="53" r="8"/>
+      <circle cx="48" cy="53" r="4" fill="var(--bg-surface,#fff)"/>
+      <!-- Sweeper brush (round) -->
+      <circle cx="65" cy="48" r="12"/>
+      <circle cx="65" cy="48" r="7" fill="var(--bg-surface,#fff)" opacity=".2"/>
+      <line x1="53" y1="48" x2="77" y2="48" stroke="var(--bg-surface,#fff)" stroke-width="1.5" opacity=".5"/>
+      <line x1="65" y1="36" x2="65" y2="60" stroke="var(--bg-surface,#fff)" stroke-width="1.5" opacity=".5"/>
+      <line x1="56" y1="39" x2="74" y2="57" stroke="var(--bg-surface,#fff)" stroke-width="1.5" opacity=".5"/>
+      <line x1="74" y1="39" x2="56" y2="57" stroke="var(--bg-surface,#fff)" stroke-width="1.5" opacity=".5"/>
+    </g>
+  </symbol>
+
+  <!-- AGGREGATE / CRUSHER -->
+  <symbol id="svg-aggregate" viewBox="0 0 80 65">
+    <g fill="currentColor">
+      <!-- Conveyor body -->
+      <rect x="5" y="30" width="55" height="14" rx="3"/>
+      <!-- Wheels/rollers -->
+      <circle cx="14" cy="47" r="7"/>
+      <circle cx="14" cy="47" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="46" cy="47" r="7"/>
+      <circle cx="46" cy="47" r="3.5" fill="var(--bg-surface,#fff)"/>
+      <!-- Hopper on top -->
+      <path d="M20 10 L50 10 L44 30 L26 30 Z"/>
+      <!-- Conveyor arm -->
+      <rect x="52" y="14" width="22" height="5" rx="2" transform="rotate(-35 52 40)"/>
+      <!-- Output chute -->
+      <rect x="60" y="42" width="8" height="18" rx="2" transform="rotate(10 60 42)"/>
+      <!-- Rocks/aggregate dots -->
+      <circle cx="32" cy="20" r="2" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="38" cy="16" r="2" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="26" cy="18" r="2" fill="var(--bg-surface,#fff)" opacity=".6"/>
+    </g>
+  </symbol>
+
+  <!-- TELEHANDLER -->
+  <symbol id="svg-telehandler" viewBox="0 0 90 65">
+    <g fill="currentColor">
+      <rect x="5" y="34" width="55" height="18" rx="3"/>
+      <rect x="15" y="18" width="24" height="18" rx="2"/>
+      <rect x="18" y="21" width="9" height="10" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="16" cy="55" r="9"/>
+      <circle cx="16" cy="55" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="48" cy="55" r="9"/>
+      <circle cx="48" cy="55" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <!-- Telescopic boom -->
+      <rect x="36" y="20" width="46" height="7" rx="3" transform="rotate(-15 36 20)"/>
+      <rect x="52" y="12" width="30" height="5" rx="2" transform="rotate(-15 52 12)"/>
+      <!-- Forks at end -->
+      <rect x="76" y="5" width="12" height="3" rx="1" transform="rotate(-15 76 5)"/>
+      <rect x="76" y="10" width="12" height="3" rx="1" transform="rotate(-15 76 10)"/>
+    </g>
+  </symbol>
+
+  <!-- DUMP TRUCK / OFF-HIGHWAY TRUCK -->
+  <symbol id="svg-dump-truck" viewBox="0 0 90 65">
+    <g fill="currentColor">
+      <!-- Cab -->
+      <rect x="5" y="24" width="28" height="24" rx="3"/>
+      <rect x="8" y="27" width="12" height="12" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Dump bed -->
+      <path d="M30 20 L90 20 L90 48 L30 48 Z"/>
+      <path d="M30 20 L88 16 L90 20 Z" fill="currentColor" opacity=".6"/>
+      <!-- Wheels -->
+      <circle cx="20" cy="52" r="10"/>
+      <circle cx="20" cy="52" r="5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="65" cy="52" r="10"/>
+      <circle cx="65" cy="52" r="5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="80" cy="52" r="10"/>
+      <circle cx="80" cy="52" r="5" fill="var(--bg-surface,#fff)"/>
+    </g>
+  </symbol>
+
+  <!-- ASPHALT PAVER -->
+  <symbol id="svg-paver" viewBox="0 0 90 60">
+    <g fill="currentColor">
+      <rect x="5" y="30" width="65" height="16" rx="3"/>
+      <!-- tracks -->
+      <rect x="5" y="32" width="65" height="6" rx="2" opacity=".4"/>
+      <!-- Cab -->
+      <rect x="20" y="14" width="30" height="18" rx="2"/>
+      <rect x="23" y="17" width="12" height="10" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Hopper (front) -->
+      <path d="M2 22 L18 22 L18 32 L2 32 Z"/>
+      <path d="M2 22 L18 18 L18 22 Z" opacity=".6"/>
+      <!-- Screed (rear wide bar) -->
+      <rect x="68" y="34" width="18" height="10" rx="2"/>
+      <!-- Road markings (3 lines under) -->
+      <rect x="5" y="48" width="80" height="4" rx="1" opacity=".6"/>
+    </g>
+  </symbol>
+
+  <!-- COMPACTOR -->
+  <symbol id="svg-compactor" viewBox="0 0 80 65">
+    <g fill="currentColor">
+      <rect x="15" y="28" width="50" height="18" rx="3"/>
+      <rect x="24" y="14" width="22" height="16" rx="2"/>
+      <rect x="27" y="17" width="8" height="9" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <!-- Front drum (big) -->
+      <ellipse cx="24" cy="50" rx="14" ry="12"/>
+      <ellipse cx="24" cy="50" rx="9" ry="7" fill="var(--bg-surface,#fff)" opacity=".2"/>
+      <!-- Rear wheels -->
+      <circle cx="58" cy="50" r="10"/>
+      <circle cx="58" cy="50" r="5" fill="var(--bg-surface,#fff)"/>
+    </g>
+  </symbol>
+
+  <!-- SCRAPER -->
+  <symbol id="svg-scraper" viewBox="0 0 100 60">
+    <g fill="currentColor">
+      <!-- Front tractor unit -->
+      <rect x="5" y="28" width="36" height="18" rx="3"/>
+      <rect x="12" y="16" width="20" height="14" rx="2"/>
+      <rect x="15" y="19" width="8" height="8" rx="1" fill="var(--bg-surface,#fff)" opacity=".6"/>
+      <circle cx="14" cy="50" r="9"/>
+      <circle cx="14" cy="50" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="34" cy="50" r="9"/>
+      <circle cx="34" cy="50" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <!-- Bowl (scraper body) -->
+      <path d="M42 22 L95 22 L95 48 L42 48 Z"/>
+      <path d="M42 42 L95 42 L95 48 L42 48 Z" fill="var(--bg-surface,#fff)" opacity=".15"/>
+      <!-- Rear wheels -->
+      <circle cx="78" cy="52" r="9"/>
+      <circle cx="78" cy="52" r="4.5" fill="var(--bg-surface,#fff)"/>
+      <circle cx="93" cy="52" r="9"/>
+      <circle cx="93" cy="52" r="4.5" fill="var(--bg-surface,#fff)"/>
+    </g>
+  </symbol>
+
+  <!-- PARTS / GEARS -->
+  <symbol id="svg-parts" viewBox="0 0 70 70">
+    <g fill="currentColor">
+      <!-- Large gear -->
+      <circle cx="30" cy="35" r="18"/>
+      <circle cx="30" cy="35" r="8" fill="var(--bg-surface,#fff)"/>
+      <!-- Gear teeth -->
+      <rect x="26" y="12" width="8" height="8" rx="1"/>
+      <rect x="26" y="51" width="8" height="8" rx="1"/>
+      <rect x="7" y="31" width="8" height="8" rx="1"/>
+      <rect x="45" y="31" width="8" height="8" rx="1"/>
+      <rect x="12" y="17" width="8" height="8" rx="1" transform="rotate(45 16 21)"/>
+      <rect x="44" y="17" width="8" height="8" rx="1" transform="rotate(-45 48 21)"/>
+      <rect x="12" y="45" width="8" height="8" rx="1" transform="rotate(-45 16 49)"/>
+      <rect x="44" y="45" width="8" height="8" rx="1" transform="rotate(45 48 49)"/>
+      <!-- Small gear -->
+      <circle cx="56" cy="22" r="12"/>
+      <circle cx="56" cy="22" r="5" fill="var(--bg-surface,#fff)"/>
+      <rect x="52" y="7" width="6" height="6" rx="1"/>
+      <rect x="52" y="31" width="6" height="6" rx="1"/>
+      <rect x="42" y="18" width="6" height="6" rx="1"/>
+      <rect x="62" y="18" width="6" height="6" rx="1"/>
+    </g>
+  </symbol>
+
+</svg>

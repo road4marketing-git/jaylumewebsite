@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Franchise | JAYLUME LLP{% endblock %}
+
+{% block content %}
+<div class="font-sans antialiased text-gray-800 bg-gray-50 min-h-screen flex items-center justify-center pt-24 pb-24">
+
+  <div class="container max-w-3xl text-center">
+    <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full text-primary mb-8 text-4xl">
+      🚀
+    </div>
+    
+    <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-gray-900">
+      Franchise Opportunities <br><span class="text-primary">Coming Soon</span>
+    </h1>
+    
+    <p class="text-xl text-gray-600 leading-relaxed font-medium mb-12 max-w-2xl mx-auto">
+      We are actively preparing to launch our franchise program to rapidly expand the Jaylume ecosystem. While the official portal is under construction, our team is already speaking with prospective partners.
+    </p>
+    
+    <div class="bg-white p-10 rounded-2xl shadow-xl border border-gray-100 max-w-xl mx-auto text-left">
+      <h3 class="text-2xl font-bold text-gray-900 mb-4">Want to be first in line?</h3>
+      <p class="text-gray-600 mb-8">Reach out to us directly. We will provide you with early access information and partnership requirements.</p>
+      
+      <a href="{% url 'contact' %}" class="block w-full text-center px-8 py-4 bg-gray-900 text-white font-bold text-lg rounded-lg hover:bg-gray-800 transition-colors shadow-lg transform hover:-translate-y-0.5 duration-200">
+        Contact Us Directly
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

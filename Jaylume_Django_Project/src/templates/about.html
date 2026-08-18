@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us | JAYLUME LLP{% endblock %}
+
+{% block content %}
+<div class="font-sans antialiased text-gray-800 bg-white">
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-24 bg-darkbg text-white overflow-hidden">
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=1920" alt="EV Charging Station" class="w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-darkbg/80 to-transparent"></div>
+    </div>
+    
+    <div class="container relative z-10 text-center max-w-4xl mt-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-6 uppercase">
+        Founded 2026
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+        Powering the <span class="text-primary">Future</span> of Mobility
+      </h1>
+      <p class="text-xl text-gray-300 leading-relaxed font-medium">
+        Jaylume operates at the forefront of the electric mobility and clean energy sector, building the robust infrastructure India needs for a sustainable tomorrow.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision & Mission Section -->
+  <section class="py-24 bg-white border-b border-gray-100">
+    <div class="container max-w-6xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-primary/10 rounded-3xl transform rotate-3 z-0"></div>
+          <img src="{% static 'images/bridging_ev_gap.jpg' %}" alt="Clean Energy Vision" class="relative z-10 rounded-2xl shadow-2xl object-cover w-full h-auto">
+        </div>
+        <div>
+          <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Bridging the EV Gap</h2>
+          <div class="w-16 h-1.5 bg-primary mb-8 rounded-full"></div>
+          <p class="text-xl text-gray-400 font-medium leading-relaxed mb-6">
+            JAYLUME was born out of a critical necessity: the lack of accessible, reliable electric vehicle charging infrastructure.
+          </p>
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">
+            Our vision is to aggressively develop both fixed EV charging stations and innovative mobile charging solutions, creating a digitally integrated ecosystem. We cater seamlessly to 2-wheelers, 3-wheelers, 4-wheelers, and heavy commercial electric vehicles across the nation.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-6 mt-8">
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+              <div class="text-primary text-3xl mb-3">🌍</div>
+              <h4 class="font-bold text-gray-900 mb-2">Our Mission</h4>
+              <p class="text-sm text-gray-600">To accelerate India's transition to sustainable energy by providing universally accessible charging networks.</p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+              <div class="text-primary text-3xl mb-3">⚡</div>
+              <h4 class="font-bold text-gray-900 mb-2">Our Promise</h4>
+              <p class="text-sm text-gray-600">Uncompromising hardware reliability paired with a frictionless, software-driven user experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Scale Section -->
+  <section class="py-24 bg-gray-900 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full z-0"></div>
+    <div class="container relative z-10">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <h2 class="text-4xl font-extrabold mb-4">The Growing EV Market</h2>
+        <p class="text-xl text-gray-400">
+          India’s EV market is rapidly expanding due to government incentives, fuel price volatility, and stringent climate commitments. The industry is projected to reach massive scale by 2029.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-800/50 backdrop-blur-sm p-10 rounded-2xl border border-gray-700 text-center hover:-translate-y-2 transition-transform duration-300">
+          <div class="text-5xl font-black text-primary mb-4">$113B</div>
+          <h3 class="text-xl font-bold mb-2">Total Addressable Market</h3>
+          <p class="text-gray-400 text-sm">The projected total size of the EV and infrastructure ecosystem in India by 2029.</p>
+        </div>
+        
+        <div class="bg-gray-800/50 backdrop-blur-sm p-10 rounded-2xl border border-gray-700 text-center hover:-translate-y-2 transition-transform duration-300 transform md:scale-105 shadow-2xl shadow-primary/20">
+          <div class="text-5xl font-black text-white mb-4">$16.9B</div>
+          <h3 class="text-xl font-bold mb-2 text-primary">Serviceable Available Market</h3>
+          <p class="text-gray-400 text-sm">The specific segment of infrastructure and energy delivery we are targeting directly.</p>
+        </div>
+        
+        <div class="bg-gray-800/50 backdrop-blur-sm p-10 rounded-2xl border border-gray-700 text-center hover:-translate-y-2 transition-transform duration-300">
+          <div class="text-5xl font-black text-gray-300 mb-4">$169M</div>
+          <h3 class="text-xl font-bold mb-2">Serviceable Obtainable Market</h3>
+          <p class="text-gray-400 text-sm">Our aggressive near-term capture target as we scale operations across key transit corridors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Section (Minimized) -->
+  <section class="py-24 bg-gray-50 border-t border-gray-200">
+    <div class="container max-w-5xl text-center">
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Leadership Team</h2>
+      <p class="text-xl text-gray-500 mb-16">The minds driving the Jaylume ecosystem forward.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Promoter 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm text-left">
+          <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 text-2xl mb-6">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-1">Maddali Bala Subrahmanyam</h3>
+          <p class="text-primary font-semibold mb-4">Co-Founder & Director of Operations</p>
+          <p class="text-gray-600 leading-relaxed">
+            With a strong foundation in accounting, retail operations, and supply chain management, he focuses on scaling physical operations through efficient logistics, deployment strategy, and enhanced customer-centric service.
+          </p>
+        </div>
+        
+        <!-- Promoter 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm text-left">
+          <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 text-2xl mb-6">
+             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-1">Maddali Sai Saketh</h3>
+          <p class="text-primary font-semibold mb-4">Co-Founder & Director of Growth</p>
+          <p class="text-gray-600 leading-relaxed">
+            Leading our marketing and sales growth, he brings deep expertise in commerce and brand visibility. He focuses on data-driven retail expansion, digital integration, and customer-centric software strategies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-primary text-gray-900 text-center">
+    <div class="container max-w-3xl">
+      <h2 class="text-4xl font-black mb-6">Join the Revolution</h2>
+      <p class="text-xl mb-10 font-medium text-gray-800">Whether you're looking to partner, invest, or install, we're ready to power your journey.</p>
+      <a href="{% url 'contact' %}" class="px-10 py-4 bg-gray-900 text-white font-bold rounded-md hover:bg-gray-800 transition-colors shadow-lg inline-block text-lg">
+        Get in Touch Today
+      </a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

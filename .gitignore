@@ -1,0 +1,25 @@
+# Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+public/media/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

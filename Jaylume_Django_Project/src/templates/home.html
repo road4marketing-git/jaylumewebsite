@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}JAYLUME LLP | Electrifying the Future of Mobility{% endblock %}
+
+{% block content %}
+<div class="font-sans antialiased bg-[#050505] min-h-screen text-gray-200 selection:bg-primary selection:text-white overflow-hidden">
+
+  <!-- 1. DYNAMIC HERO SECTION (FULL BACKGROUND) -->
+  <section class="relative min-h-screen flex items-center pt-20 border-b border-gray-800">
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0" data-aos="fade-in" data-aos-duration="1500">
+      <img src="{% static 'images/jaylume_hero_bg.png' %}" onerror="this.src='/media/jaylume_hero_bg_1787055209743.png'; this.onerror=null;" alt="JAYLUME Premium Charging Station" class="w-full h-full object-cover opacity-60">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent"></div>
+    </div>
+
+    <div class="container relative z-10 py-20">
+      <div class="max-w-3xl">
+        <div data-aos="fade-up" data-aos-delay="200" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-bold tracking-widest mb-6 uppercase shadow-[0_0_15px_rgba(var(--color-primary-rgb),0.3)] backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Network Live Across India
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="400" class="text-5xl md:text-7xl font-black tracking-tighter mb-6 text-white leading-[1.1]">
+          Powering the <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Electric Revolution.</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="600" class="text-xl md:text-2xl text-gray-300 font-medium leading-relaxed mb-10 max-w-2xl drop-shadow-md">
+          JAYLUME is building India's most reliable and technologically advanced EV charging ecosystem. From residential AC nodes to ultra-fast highway superchargers, we are bridging the infrastructure gap.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="800">
+          <a href="{% url 'solutions' %}" class="px-8 py-4 bg-primary text-[#050505] font-black rounded-xl hover:bg-primary/90 hover:scale-105 transition-all shadow-[0_0_30px_rgba(var(--color-primary-rgb),0.4)] text-center text-lg uppercase tracking-wide">
+            Explore Solutions
+          </a>
+          <a href="{% url 'roi' %}" class="px-8 py-4 bg-gray-900/50 backdrop-blur-md border border-gray-600 text-white font-bold rounded-xl hover:bg-gray-800 transition-all text-center text-lg flex items-center justify-center gap-2">
+            Calculate ROI 
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LIVE ECOSYSTEM METRICS -->
+  <section class="relative z-20 -mt-16 container">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#111]/80 backdrop-blur-2xl border border-gray-800 rounded-3xl p-6 shadow-2xl" data-aos="zoom-in" data-aos-delay="900">
+      <div class="text-center p-4 border-r border-gray-800 last:border-0 md:border-r">
+        <div class="text-3xl md:text-4xl font-black text-white mb-1">99.9%</div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest font-bold">Network Uptime</div>
+      </div>
+      <div class="text-center p-4 border-r border-gray-800 last:border-0 md:border-r">
+        <div class="text-3xl md:text-4xl font-black text-white mb-1">3.2<span class="text-primary text-xl">MW</span></div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest font-bold">Power Capacity</div>
+      </div>
+      <div class="text-center p-4 border-r border-gray-800 last:border-0 md:border-r hidden md:block">
+        <div class="text-3xl md:text-4xl font-black text-white mb-1">350<span class="text-primary text-xl">kW</span></div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest font-bold">Max Output Speeds</div>
+      </div>
+      <div class="text-center p-4 hidden md:block">
+        <div class="text-3xl md:text-4xl font-black text-white mb-1">24/7</div>
+        <div class="text-xs text-gray-500 uppercase tracking-widest font-bold">Cloud Monitoring</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY CHOOSE JAYLUME -->
+  <section class="py-24 bg-[#0a0a0a]">
+    <div class="container max-w-7xl">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">The Jaylume Advantage</h2>
+        <h3 class="text-4xl md:text-5xl font-black text-white">Engineered for Excellence</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-[#111] border border-gray-800 p-8 rounded-3xl hover:border-primary/50 transition-colors" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 text-2xl">🛡️</div>
+          <h4 class="text-xl font-bold text-white mb-3">Rugged Hardware</h4>
+          <p class="text-gray-400 leading-relaxed text-sm">Built to withstand extreme climates and heavy continuous usage. Our terminals utilize advanced liquid cooling and military-grade enclosures.</p>
+        </div>
+        <div class="bg-[#111] border border-gray-800 p-8 rounded-3xl hover:border-primary/50 transition-colors" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500 mb-6 text-2xl">🧠</div>
+          <h4 class="text-xl font-bold text-white mb-3">Intelligent Load Balancing</h4>
+          <p class="text-gray-400 leading-relaxed text-sm">Our smart chargers dynamically distribute available grid power across multiple vehicles, preventing blackouts and avoiding peak demand penalties.</p>
+        </div>
+        <div class="bg-[#111] border border-gray-800 p-8 rounded-3xl hover:border-primary/50 transition-colors" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-14 h-14 bg-green-500/10 rounded-2xl flex items-center justify-center text-green-500 mb-6 text-2xl">🔄</div>
+          <h4 class="text-xl font-bold text-white mb-3">Hardware Agnostic</h4>
+          <p class="text-gray-400 leading-relaxed text-sm">Universally compatible with all major EV brands (CCS2, CHAdeMO, Type 2). If it's electric, JAYLUME can charge it rapidly and safely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HARDWARE SHOWCASE -->
+  <section class="py-24 relative">
+    <div class="container max-w-7xl">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6" data-aos="fade-in">
+        <div>
+          <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Hardware Engineering</h2>
+          <h3 class="text-4xl md:text-5xl font-black text-white">Precision Terminals by JAYLUME</h3>
+        </div>
+        <a href="{% url 'products' %}" class="text-primary font-bold hover:text-white transition-colors flex items-center gap-2">
+          View All Hardware <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- AC Terminals -->
+        <a href="{% url 'ac_chargers' %}" class="group relative bg-[#111] rounded-3xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-500 block" data-aos="fade-right">
+          <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a] z-10"></div>
+          <div class="h-96 w-full bg-gray-800 relative overflow-hidden">
+            <img src="{% static 'images/jaylume_ac_charger.png' %}" onerror="this.src='/media/jaylume_ac_charger_1787056292634.png'; this.onerror=null;" alt="JAYLUME AC Terminal" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700">
+          </div>
+          <div class="relative z-20 p-10 -mt-32">
+            <div class="w-16 h-16 rounded-2xl bg-[#1a1a1a] border border-gray-700 flex items-center justify-center text-2xl mb-6 shadow-xl text-primary">⚡</div>
+            <h4 class="text-3xl font-bold text-white mb-4">AC Destination Terminals</h4>
+            <p class="text-gray-400 mb-6 leading-relaxed">Intelligent, grid-conscious alternating current systems engineered for residential towers, corporate parks, and extended dwell environments.</p>
+            <div class="text-primary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+              Explore AC Series <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- DC Fast Nodes -->
+        <a href="{% url 'dc_chargers' %}" class="group relative bg-[#111] rounded-3xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-500 block" data-aos="fade-left" data-aos-delay="200">
+          <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a] z-10"></div>
+          <div class="h-96 w-full bg-gray-800 relative overflow-hidden">
+            <img src="{% static 'images/jaylume_dc_charger.png' %}" onerror="this.src='/media/jaylume_dc_charger_1787055594984.png'; this.onerror=null;" alt="JAYLUME DC Ultra-Fast Node" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+          </div>
+          <div class="relative z-20 p-10 -mt-32">
+            <div class="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-2xl mb-6 shadow-xl text-white">🚀</div>
+            <h4 class="text-3xl font-bold text-white mb-4">DC Ultra-Fast Nodes</h4>
+            <p class="text-gray-400 mb-6 leading-relaxed">Massive direct-current power output designed to eliminate range anxiety at toll plazas, petrol forecourts, and commercial transit hubs.</p>
+            <div class="text-primary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+              Explore DC Series <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS -->
+  <section class="py-24 bg-[#0a0a0a] border-t border-gray-800 relative overflow-hidden">
+    <div class="container max-w-7xl">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Driver Experience</h2>
+        <h3 class="text-4xl md:text-5xl font-black text-white">Charge in 3 Simple Steps</h3>
+      </div>
+      
+      <div class="flex flex-col md:flex-row justify-center items-center gap-10 relative">
+        <!-- Connecting Line (Desktop) -->
+        <div class="hidden md:block absolute top-1/2 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-gray-800 via-primary/50 to-gray-800 -z-0"></div>
+        
+        <div class="relative z-10 bg-[#111] p-8 rounded-full border border-gray-800 w-64 h-64 flex flex-col items-center justify-center text-center hover:border-primary/50 hover:-translate-y-2 transition-all shadow-2xl" data-aos="zoom-in" data-aos-delay="100">
+          <div class="text-4xl mb-4">📍</div>
+          <h4 class="text-lg font-bold text-white mb-2">1. Locate</h4>
+          <p class="text-xs text-gray-400">Use the JAYLUME App to find the nearest available charging node.</p>
+        </div>
+        
+        <div class="relative z-10 bg-[#111] p-8 rounded-full border border-primary/50 w-72 h-72 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(var(--color-primary-rgb),0.2)] hover:-translate-y-2 transition-all" data-aos="zoom-in" data-aos-delay="300">
+          <div class="text-5xl mb-4 text-primary animate-pulse">🔌</div>
+          <h4 class="text-xl font-bold text-white mb-2">2. Plug & Pay</h4>
+          <p class="text-sm text-gray-400">Scan the QR code, connect the cable, and authorize payment instantly.</p>
+        </div>
+        
+        <div class="relative z-10 bg-[#111] p-8 rounded-full border border-gray-800 w-64 h-64 flex flex-col items-center justify-center text-center hover:border-primary/50 hover:-translate-y-2 transition-all shadow-2xl" data-aos="zoom-in" data-aos-delay="500">
+          <div class="text-4xl mb-4">🚗</div>
+          <h4 class="text-lg font-bold text-white mb-2">3. Drive</h4>
+          <p class="text-xs text-gray-400">Track charging progress live. Unplug and hit the road fully charged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THE JAYLUME SOFTWARE SUITE -->
+  <section class="py-32 relative overflow-hidden border-t border-gray-800">
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-900/10 blur-[150px] rounded-full pointer-events-none"></div>
+    <div class="container max-w-7xl relative z-10">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+        
+        <div class="w-full lg:w-1/2" data-aos="fade-right">
+          <h2 class="text-sm font-bold text-blue-500 uppercase tracking-widest mb-4">Digital Ecosystem</h2>
+          <h3 class="text-4xl md:text-5xl font-black text-white mb-6">Omniscient Control. <br>Frictionless Access.</h3>
+          <p class="text-lg text-gray-400 leading-relaxed mb-8">
+            The JAYLUME platform transcends physical hardware. We integrate proprietary cloud administration tools with an intuitive consumer application, bridging the gap between facility managers and EV drivers.
+          </p>
+          
+          <div class="space-y-6">
+            <div class="flex gap-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="w-12 h-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">☁️</div>
+              <div>
+                <h4 class="text-xl font-bold text-white mb-1">Jaylume OS Cloud Panel</h4>
+                <p class="text-gray-500 text-sm">Real-time telemetry, remote fault resolution, dynamic pricing, and comprehensive financial reporting from a single dashboard.</p>
+              </div>
+            </div>
+            <div class="flex gap-4" data-aos="fade-up" data-aos-delay="400">
+              <div class="w-12 h-12 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center shrink-0">📱</div>
+              <div>
+                <h4 class="text-xl font-bold text-white mb-1">Consumer Application</h4>
+                <p class="text-gray-500 text-sm">GPS-based station discovery, seamless wallet integrations, and high-speed QR activation for the ultimate driver experience.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex justify-center" data-aos="zoom-in" data-aos-delay="400">
+          <div class="relative w-full aspect-square max-w-md">
+            <!-- App Mockup -->
+            <div class="absolute inset-0 bg-[#111] rounded-[3rem] border-8 border-gray-800 shadow-2xl z-20 flex flex-col overflow-hidden transform -rotate-6 hover:rotate-0 transition-transform duration-700">
+               <div class="bg-[#1a1a1a] p-6 pt-12 pb-6 border-b border-gray-800">
+                 <div class="text-primary font-black text-xl tracking-tight mb-1">JAYLUME</div>
+                 <div class="text-xs text-gray-500 font-bold tracking-widest uppercase">Driver Portal</div>
+               </div>
+               <div class="p-6 flex-grow bg-black relative">
+                 <div class="w-full h-32 bg-gray-900 rounded-2xl mb-4 border border-gray-800 flex items-center justify-center text-gray-600">Map View</div>
+                 <div class="w-full h-24 bg-gradient-to-r from-primary/20 to-transparent border border-primary/30 rounded-2xl p-4">
+                   <div class="text-white font-bold mb-1">Charging Session</div>
+                   <div class="text-3xl font-black text-primary">64%</div>
+                 </div>
+               </div>
+            </div>
+            <!-- Glow behind -->
+            <div class="absolute inset-4 bg-primary/20 blur-[60px] z-10 animate-pulse"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BUSINESS MODELS -->
+  <section class="py-32 bg-[#0a0a0a] border-t border-gray-800 overflow-hidden">
+    <div class="container max-w-7xl">
+      <div class="text-center mb-20" data-aos="fade-down">
+        <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Partner With Us</h2>
+        <h3 class="text-4xl md:text-5xl font-black text-white">Commercial Pathways</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gradient-to-br from-[#111] to-[#0a0a0a] p-10 rounded-3xl border border-gray-800 flex flex-col justify-between hover:border-gray-600 transition-colors group" data-aos="slide-right">
+          <div>
+            <h4 class="text-2xl font-bold text-white mb-4">Turnkey EPC Solutions</h4>
+            <p class="text-gray-400 mb-8 leading-relaxed">
+              For enterprises looking to own their infrastructure. JAYLUME manages the entire project lifecycle—from site load profiling and trenching to hardware installation and grid synchronization.
+            </p>
+          </div>
+          <a href="{% url 'solutions' %}#turnkey-epc" class="inline-flex items-center gap-2 text-white font-bold group-hover:text-primary transition-colors">
+            View EPC Services <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          </a>
+        </div>
+
+        <div class="bg-gradient-to-bl from-primary/10 to-[#0a0a0a] p-10 rounded-3xl border border-primary/20 flex flex-col justify-between hover:border-primary/50 transition-colors group" data-aos="slide-left" data-aos-delay="200">
+          <div>
+            <h4 class="text-2xl font-bold text-white mb-4">Franchise Operations</h4>
+            <p class="text-gray-400 mb-8 leading-relaxed">
+              Monetize your commercial real estate. Partner with JAYLUME to deploy a revenue-generating charging hub on your property with minimal operational overhead.
+            </p>
+          </div>
+          <a href="{% url 'franchise' %}" class="inline-flex items-center gap-2 text-primary font-bold group-hover:text-white transition-colors">
+            Explore Franchise <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
